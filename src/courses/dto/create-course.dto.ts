@@ -26,11 +26,23 @@ export class CreateCourseDto {
   @Max(200)
   maxStudents: number;
 
-  @ApiProperty({ example: 'CS101', required: false })
+  @ApiProperty({ example: 'CS101' })
   @IsString()
-  @IsOptional()
+  @IsNotEmpty()
   @MaxLength(20)
-  courseCode?: string;
+  courseCode: string;
+
+  @ApiProperty({ example: 'Fall' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(20)
+  semester: string;
+
+  @ApiProperty({ example: 2024 })
+  @IsNumber()
+  @Min(2020)
+  @Max(2030)
+  year: number;
 
   @ApiProperty({ example: 'Basic mathematics and logic', required: false })
   @IsString()

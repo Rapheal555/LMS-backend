@@ -8,7 +8,12 @@ async function bootstrap() {
   
   // Enable CORS
   app.enableCors({
-    origin: true, // Allow all origins
+    // origin: true, // Allow all origins
+    origin: [
+      "http://localhost:3000",
+      "https://lms-frontend-nine-gray.vercel.app",
+    ], // Specify allowed origins
+
     credentials: true,
   });
   
