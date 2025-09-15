@@ -22,7 +22,7 @@ import { Notification } from './users/entities/notification.entity';
     }),
     TypeOrmModule.forRoot({
       type: 'postgres',
-      url: process.env.DATABASE_URL || 'postgresql://postgres:Password@123@localhost:5432/lms_db',
+      url: process.env.DATABASE_URL ,
       entities: [User, Course, Enrollment, Assignment, Submission, Notification],
       synchronize: true, // Auto-create tables for development
       logging: process.env.NODE_ENV === 'development',
