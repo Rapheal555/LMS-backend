@@ -138,6 +138,16 @@ export class CoursesController {
     return this.coursesService.updateStatus(id, status, req.user.id, req.user.role);
   }
 
+  @Patch(':id/activate')
+  @UseGuards(RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ApiOperation({ summary: 'Activate a course (Admin only)' })
+  @ApiResponse({ status: 200, description: 'Course activated successfully' })
+  @ApiResponse({ status: 403, description: 'Forbidden - Only admins can activate courses' })
+  activateCourse(@Param('id') id: string) {
+    return this.coursesService.activateCourse(id);
+  }
+
   @Delete(':id')
   @UseGuards(RolesGuard)
   @Roles(UserRole.LECTURER, UserRole.ADMIN)

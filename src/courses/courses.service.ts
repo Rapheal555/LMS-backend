@@ -149,6 +149,12 @@ export class CoursesService {
     return this.coursesRepository.save(course);
   }
 
+  async activateCourse(id: string): Promise<Course> {
+    const course = await this.findOne(id);
+    course.status = CourseStatus.ACTIVE;
+    return this.coursesRepository.save(course);
+  }
+
   async remove(id: string, userId: string, userRole: UserRole): Promise<void> {
     const course = await this.findOne(id);
 
